@@ -6,7 +6,7 @@ interface TextInputProps {
   value?: string;
   onChange?: (value: string) => void;
   withAsterisk?: boolean;
-  error?: string;
+  error?: React.ReactNode;
 }
 
 export default function TextInput1({

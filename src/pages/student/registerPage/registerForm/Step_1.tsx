@@ -1,7 +1,10 @@
 import { Stack, Text } from "@mantine/core";
 import type { UseFormReturnType } from "@mantine/form";
 
-import type { RegisterFormValues } from "../../../../types/student-register";
+import type {
+  RegisterFormValues,
+  FormField,
+} from "../../../../types/student-register";
 
 import DynamicFormField from "../../components/DynamicFormField";
 
@@ -9,7 +12,7 @@ import { getActiveAdditionalFields } from "../../utils/register-form/getActiveAd
 
 
 interface Step_1Props {
-  data: String[];
+  data: FormField[];
   form: UseFormReturnType<RegisterFormValues>;
 }
 

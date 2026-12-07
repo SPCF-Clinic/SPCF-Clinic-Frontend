@@ -1,19 +1,8 @@
 import { Text } from "@mantine/core";
 import type { UseFormReturnType } from "@mantine/form";
+import type { RegisterFormValues } from "../../../../types/student-register";
 
 import TextInput1 from "../../components/TextInput";
-
-interface RegisterFormValues {
-  student_id: string;
-  password: string;
-  confirm_password: string;
-
-  personal_info_form_version?: string;
-  medical_history_form_version?: string;
-
-  personal_info: Record<number, string>;
-  medical_history: Record<number, string>;
-}
 
 interface Step_3Props {
   form: UseFormReturnType<RegisterFormValues>;

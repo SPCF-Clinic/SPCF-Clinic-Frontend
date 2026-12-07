@@ -1,5 +1,5 @@
 import type { FieldTypeName } from "@/constants/fields";
-import type { Option } from "@/api/fields";
+
 
 // Field input type configuration
 interface FieldType {
@@ -52,9 +52,7 @@ export interface RegisterReqBody {
   password: string;
   personal_info_form_version: string;
   medical_history_form_version: string;
-  [key: `personal_info[${number}]` | `medical_history[${number}]` | string]:
-    | string
-    | undefined;
+  [key: string]: string | string[] | undefined;
 }
 
 interface RegisterPersonalInfo {
@@ -78,10 +76,13 @@ export interface RegisterResBody {
 }
 
 export interface RegisterFormValues {
-  name: string;
-  student_id: string;
+  student_id?: string;
   password: string;
+  confirm_password: string;
+  personal_info_form_version?: string;
+  medical_history_form_version?: string;
   personal_info: Record<number, string | string[]>;
   medical_history: Record<number, string | string[]>;
+  full_name: string;
 }
 

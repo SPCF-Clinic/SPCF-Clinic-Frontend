@@ -15,7 +15,7 @@ import {
   useMedicalInfo,
   useRegisterUser,
 } from "@/hooks/students/useRegisterStudent";
-import { useAuthStore } from "@/stores/useAuthStore";
+
 import {
   isStepDisabled,
   createStudentFormPayload,
@@ -56,53 +56,53 @@ export default function Form() {
       full_name: "",
     },
 
-    validate: {
-      personal_info: (value) => {
-        if (!step1_data?.data) return null;
-        const errors: Record<number, string> = {};
+    validate: (values) => {
+      const errors: Record<string, string> = {};
 
-        step1_data.data.forEach((field) => {
-          if (field.is_required && field.type?.name !== "Divider") {
-            const val = value[field.id];
-            if (!val || !val.toString().trim()) {
-              errors[field.id] = `${field.name} is required`;
-            }
+      // Validate Personal Information fields
+      step1_data?.data?.forEach((field) => {
+        if (field.is_required && field.type?.name !== "Divider") {
+          const value = values.personal_info[field.id];
+
+          if (!value || !value.toString().trim()) {
+            errors[`personal_info.${field.id}`] =
+              `${field.name} is required`;
           }
-        });
+        }
+      });
 
-        return Object.keys(errors).length > 0 ? errors : null;
-      },
+      // Validate Medical History fields
+      step2_data?.data?.forEach((field) => {
+        if (field.is_required && field.type?.name !== "Divider") {
+          const value = values.medical_history[field.id];
 
-      medical_history: (value) => {
-        if (!step2_data?.data) return null;
-        const errors: Record<number, string> = {};
-
-        step2_data.data.forEach((field) => {
-          if (field.is_required && field.type?.name !== "Divider") {
-            const val = value[field.id];
-            if (!val || !val.toString().trim()) {
-              errors[field.id] = `${field.name} is required`;
-            }
+          if (!value || !value.toString().trim()) {
+            errors[`medical_history.${field.id}`] =
+              `${field.name} is required`;
           }
-        });
+        }
+      });
 
-        return Object.keys(errors).length > 0 ? errors : null;
-      },
+      // Validate Password
+      if (!values.password || !values.password.trim()) {
+        errors.password = "Password is required";
+      } else if (values.password.trim().length < 8) {
+        errors.password = "Password must be at least 8 characters long";
+      }
 
-      password: (value) => {
-        if (!value || !value.trim()) return "Password is required";
-        if (value.trim().length < 8)
-          return "Password must be at least 8 characters long";
-        return null;
-      },
+      // Validate Confirm Password
+      if (!values.confirm_password || !values.confirm_password.trim()) {
+        errors.confirm_password = "Please confirm your password";
+      } else if (values.confirm_password !== values.password) {
+        errors.confirm_password = "Passwords do not match";
+      }
 
-      confirm_password: (value, values) => {
-        if (!value || !value.trim()) return "Please confirm your password";
-        if (value !== values.password) return "Passwords do not match";
-        return null;
-      },
+      // Validate Full Name
+      if (!values.full_name.trim()) {
+        errors.full_name = "Full name is required";
+      }
 
-      full_name: (value) => (value.trim() ? null : "Full name is required"),
+      return errors;
     },
   });
 
@@ -123,8 +123,8 @@ export default function Form() {
     const payload = createStudentFormPayload(form.values, "register");
 
     registerUser(payload, {
-      onSuccess: (data) => {
-        navigate(`/`);
+      onSuccess: () => {
+        navigate("/");
       },
       onError: (error: any) => {
         const studentIdError = extractApiErrorMessage(error);
@@ -191,7 +191,7 @@ export default function Form() {
             {step1_isFetching ? (
               <SectionSkeleton />
             ) : (
-              <Step_1 data={step1_data?.data} form={form} />
+              <Step_1 data={step1_data?.data ?? []} form={form} />
             )}
           </Stepper.Step>
 
@@ -200,7 +200,7 @@ export default function Form() {
             {step2_isFetching ? (
               <SectionSkeleton />
             ) : (
-              <Step_2 data={step2_data?.data} form={form} />
+              <Step_2 data={step2_data?.data ?? []} form={form} />
             )}
           </Stepper.Step>
 

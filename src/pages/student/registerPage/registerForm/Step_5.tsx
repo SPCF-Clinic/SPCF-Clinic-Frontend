@@ -1,16 +1,14 @@
 import type { UseFormReturnType } from "@mantine/form";
 import { Title, Text, Checkbox, TextInput, Stack, Box } from '@mantine/core';
+import type { RegisterFormValues } from "../../../../types/student-register";
 
 import TextInput1 from "../../components/TextInput"
 
-interface RegisterFormValues {
-  full_name: string;
-}
-interface Step_1Props {
+interface Step_5Props {
   form: UseFormReturnType<RegisterFormValues>;
 }
 
-export default function Step_5({form}:Step_1Props) {
+export default function Step_5({ form }: Step_5Props) {
   return (
     
       <Stack >
@@ -73,15 +71,13 @@ export default function Step_5({form}:Step_1Props) {
 
         {/* Signature Input */}
         <TextInput1
-          placeholder="e.g. Juan Tamad Dela Cruz"
-          value={form.values.full_name ?? ""}
-              onChange={(value) => {
-                form.setFieldValue("full_name", value);
-              }}
-
-               error={form.errors.full_name}
-        />
-
+            label="Full Name"
+            placeholder="Enter your full name"
+            value={form.values.full_name}
+            onChange={(value) => form.setFieldValue("full_name", value)}
+            error={form.errors.full_name}
+          />
+          
         {/* Certification Text */}
         <Text size="sm" fw={600} c="dark" mt="xs">
           hereby certify that all the information in the health assessment form is true and correct.
